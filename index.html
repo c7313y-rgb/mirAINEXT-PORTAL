@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>副担任mirAI NEXT｜ストラクチャー  Education OS</title>
+<meta name="description" content="教育OS『副担任mirAI NEXT』統合アプリケーション（ストラクチャー）— キャリアナビ・カリキュラム生成・受講データ解析を一元化し、品質保証と分析統計データ共有まで接続する統合UI/API Hub。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82ff'/%3E%3Cstop offset='1' stop-color='%237c5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='65' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800'%3Em%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ════════════════════ SIDEBAR ════════════════════ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">m</div>
+      <div class="brand-text">
+        <strong>mirAI NEXT</strong>
+        <small>STRUCTURE / EDU-OS</small>
+      </div>
+    </div>
+
+    <div class="nav-group-label">統合ダッシュボード</div>
+    <a class="nav-item active" href="#dashboard"><i data-feather="layout" class="ic"></i>ダッシュボード</a>
+    <a class="nav-item" href="#popular"><i data-feather="trending-up" class="ic"></i>人気カリキュラム<span class="nav-badge">NEW</span></a>
+    <a class="nav-item" href="#voc"><i data-feather="message-circle" class="ic"></i>VOC フィード</a>
+    <a class="nav-item" href="#heatmap"><i data-feather="grid" class="ic"></i>業種×教科 分析</a>
+
+    <div class="nav-group-label">連携アプリ</div>
+    <a class="nav-item" href="#career"><i data-feather="compass" class="ic"></i>キャリアナビ統計</a>
+    <a class="nav-item" href="#curriculum"><i data-feather="book-open" class="ic"></i>カリキュラム解析</a>
+    <a class="nav-item" href="#dx"><i data-feather="briefcase" class="ic"></i>副担任DX 連携</a>
+
+    <div class="nav-group-label">運用</div>
+    <a class="nav-item" href="#share"><i data-feather="share-2" class="ic"></i>D-01 データ共有</a>
+    <a class="nav-item" href="#qa"><i data-feather="shield" class="ic"></i>QA-01 品質保証</a>
+    <a class="nav-item" href="#apps"><i data-feather="external-link" class="ic"></i>連携先アプリ</a>
+
+    <div class="sidebar-footer">
+      <div class="user-avatar">S</div>
+      <div class="user-info">
+        <strong>鈴木 先生</strong>
+        <small>○○高校 / 管理者</small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ════════════════════ MAIN ════════════════════ -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <h1>ストラクチャー <span>C-02｜Integration Application / Education OS Core</span></h1>
+      <div class="search-box">
+        <i data-feather="search" style="width:14px;height:14px"></i>
+        <input placeholder="カリキュラム・生徒・教員・キーワードで検索…">
+        <kbd style="font-size:10px;padding:1px 5px;border:1px solid var(--line);border-radius:4px;color:var(--text-mute)">⌘K</kbd>
+      </div>
+      <button class="icon-btn" title="お知らせ"><i data-feather="bell" style="width:17px;height:17px"></i><span class="pulse"></span></button>
+      <button class="icon-btn" title="ヘルプ"><i data-feather="help-circle" style="width:17px;height:17px"></i></button>
+      <button class="icon-btn" title="設定"><i data-feather="settings" style="width:17px;height:17px"></i></button>
+    </header>
+
+    <div class="content">
+
+      <!-- ══════════ HERO ══════════ -->
+      <section class="hero" id="dashboard">
+        <div class="hero-text">
+          <span class="eyebrow"><span class="dot"></span>LIVE  全API稼働中  <span id="liveCount">3,418</span>件のデータ循環中</span>
+          <h2>日々の学びを、<em>もっと未来へ。</em></h2>
+          <p>キャリアナビ・カリキュラム生成・受講データ解析を <strong>API Hub</strong> でひとつに。生徒・教員・企業・大学を結ぶ <strong>LOOP DATA</strong> が、いま、教育現場の意思決定を加速します。</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#popular"><i data-feather="zap" style="width:14px;height:14px"></i>人気カリキュラムを見る</a>
+            <a class="btn btn-ghost" href="#share"><i data-feather="download" style="width:14px;height:14px"></i>統計レポート出力</a>
+          </div>
+        </div>
+        <div class="loop-viz" aria-hidden="true">
+          <div class="loop-orbit">
+            <div class="loop-orbit-inner"></div>
+            <div class="loop-orbit-core">
+              <div class="loop-core">LOOP<br>DATA</div>
+            </div>
+            <div class="loop-node n1">🎯<small>キャリアナビ</small></div>
+            <div class="loop-node n2">📚<small>カリキュラム</small></div>
+            <div class="loop-node n3">📊<small>分析統計</small></div>
+            <div class="loop-node n4">🛡<small>品質保証</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ KPI ══════════ -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label"><i data-feather="users" class="ic"></i>アクティブ生徒数</div>
+          <div class="kpi-val" data-count="48230">0<span class="unit">名</span></div>
+          <div class="kpi-delta"><i data-feather="trending-up" style="width:11px;height:11px"></i>+12.4% / 前月比</div>
+          <canvas class="kpi-spark" id="spark1"></canvas>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-label"><i data-feather="award" class="ic"></i>カリキュラム効果スコア</div>
+          <div class="kpi-val" data-count="87.2" data-decimal="1">0<span class="unit">/100</span></div>
+          <div class="kpi-delta"><i data-feather="trending-up" style="width:11px;height:11px"></i>+3.1pt / 直近6週</div>
+          <canvas class="kpi-spark" id="spark2"></canvas>
+        </div>
+        <div class="kpi-card coral">
+          <div class="kpi-label"><i data-feather="heart" class="ic"></i>生徒関心度</div>
+          <div class="kpi-val" data-count="92.5" data-decimal="1">0<span class="unit">%</span></div>
+          <div class="kpi-delta"><i data-feather="trending-up" style="width:11px;height:11px"></i>+5.8% / 業種多様化</div>
+          <canvas class="kpi-spark" id="spark3"></canvas>
+        </div>
+        <div class="kpi-card violet">
+          <div class="kpi-label"><i data-feather="briefcase" class="ic"></i>育成貢献度（企業）</div>
+          <div class="kpi-val" data-count="76.4" data-decimal="1">0<span class="unit">%</span></div>
+          <div class="kpi-delta"><i data-feather="trending-up" style="width:11px;height:11px"></i>+8.2% / 参画企業124社</div>
+          <canvas class="kpi-spark" id="spark4"></canvas>
+        </div>
+      </div>
+
+      <!-- ══════════ TREND CHARTS ══════════ -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h3>受講データ × LOOP 統計</h3>
+            <div class="desc">直近12週の受講効果・関心度・育成貢献度の推移と業種比率</div>
+          </div>
+          <div class="actions">
+            <button class="chip active" data-range="12w">直近12週</button>
+            <button class="chip" data-range="6m">6ヶ月</button>
+            <button class="chip" data-range="1y">1年</button>
+            <button class="chip"><i data-feather="download" style="width:12px;height:12px"></i>CSV</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h4>📈 受講指標トレンド（効果 / 関心度 / 育成貢献度）</h4>
+              <span class="meta">last sync: <span id="syncTime">数秒前</span></span>
+            </div>
+            <div class="chart-box lg"><canvas id="trendChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h4>🏢 受講者の業種別関心度</h4>
+              <span class="meta">全10業種</span>
+            </div>
+            <div class="chart-box lg"><canvas id="industryChart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ POPULAR CURRICULUM ══════════ -->
+      <section class="section" id="popular">
+        <div class="section-head">
+          <div>
+            <h3>🔥 人気カリキュラム TOP6</h3>
+            <div class="desc">受講者数・★評価・関心度のスコアで自動ランキング。毎時更新。</div>
+          </div>
+          <div class="actions">
+            <button class="chip active">総合</button>
+            <button class="chip">中学</button>
+            <button class="chip">高校</button>
+            <button class="chip">探究</button>
+          </div>
+        </div>
+
+        <div class="curri-grid">
+          <div class="curri-card" data-curri="0">
+            <div class="curri-thumb" style="background-image:url('assets/images/curri-manufacturing.webp')">
+              <span class="curri-rank top1">1</span>
+              <span class="curri-tag">製造 × 情報Ⅱ</span>
+            </div>
+            <div class="curri-body">
+              <div class="curri-title">スマートファクトリー入門</div>
+              <div class="curri-sub">産業ロボティクス・IoT・データ駆動の生産現場</div>
+              <div class="curri-stats">
+                <span class="star">★ 4.92</span>
+                <span><i data-feather="users" style="width:11px;height:11px"></i>3,210名</span>
+                <span><i data-feather="trending-up" style="width:11px;height:11px"></i>+38%</span>
+              </div>
+            </div>
+          </div>
+          <div class="curri-card" data-curri="1">
+            <div class="curri-thumb" style="background-image:url('assets/images/curri-medical.webp')">
+              <span class="curri-rank top2">2</span>
+              <span class="curri-tag">医療 × 生物</span>
+            </div>
+            <div class="curri-body">
+              <div class="curri-title">医療ICTで命を支える</div>
+              <div class="curri-sub">電子カルテ・遠隔診療・ゲノム医療の最前線</div>
+              <div class="curri-stats">
+                <span class="star">★ 4.88</span>
+                <span><i data-feather="users" style="width:11px;height:11px"></i>2,945名</span>
+                <span><i data-feather="trending-up" style="width:11px;height:11px"></i>+29%</span>
+              </div>
+            </div>
+          </div>
+          <div class="curri-card" data-curri="2">
+            <div class="curri-thumb" style="background-image:url('assets/images/curri-agri.webp')">
+              <span class="curri-rank top3">3</span>
+              <span class="curri-tag">農業 × 探究</span>
+            </div>
+            <div class="curri-body">
+              <div class="curri-title">アグリテックで食を守る</div>
+              <div class="curri-sub">スマート農業・衛星×ドローン・サステナブル</div>
+              <div class="curri-stats">
+                <span class="star">★ 4.85</span>
+                <span><i data-feather="users" style="width:11px;height:11px"></i>2,612名</span>
+                <span><i data-feather="trending-up" style="width:11px;height:11px"></i>+24%</span>
+              </div>
+            </div>
+          </div>
+          <div class="curri-card" data-curri="3">
+            <div class="curri-thumb" style="background-image:url('assets/images/curri-fintech.webp')">
+              <span class="curri-rank">4</span>
+              <span class="curri-tag">金融 × 数学</span>
+            </div>
+            <div class="curri-body">
+              <div class="curri-title">FinTechで未来予測</div>
+              <div class="curri-sub">統計と機械学習で読み解く金融マーケット</div>
+              <div class="curri-stats">
+                <span class="star">★ 4.81</span>
+                <span><i data-feather="users" style="width:11px;height:11px"></i>2,310名</span>
+                <span><i data-feather="trending-up" style="width:11px;height:11px"></i>+19%</span>
+              </div>
+            </div>
+          </div>
+          <div class="curri-card" data-curri="4">
+            <div class="curri-thumb" style="background-image:url('assets/images/curri-aerospace.webp')">
+              <span class="curri-rank">5</span>
+              <span class="curri-tag">航空宇宙 × 物理</span>
+            </div>
+            <div class="curri-body">
+              <div class="curri-title">宇宙開発と物理の最前線</div>
+              <div class="curri-sub">ロケット・衛星・観測機器とリアルな物理学</div>
+              <div class="curri-stats">
+                <span class="star">★ 4.78</span>
+                <span><i data-feather="users" style="width:11px;height:11px"></i>1,984名</span>
+                <span><i data-feather="trending-up" style="width:11px;height:11px"></i>+22%</span>
+              </div>
+            </div>
+          </div>
+          <div class="curri-card" data-curri="5">
+            <div class="curri-thumb" style="background-image:url('assets/images/curri-game.webp')">
+              <span class="curri-rank">6</span>
+              <span class="curri-tag">ゲーム × 美術</span>
+            </div>
+            <div class="curri-body">
+              <div class="curri-title">ゲーム開発でつくる表現</div>
+              <div class="curri-sub">3DCG・UX・物語設計を学際的に学ぶ</div>
+              <div class="curri-stats">
+                <span class="star">★ 4.74</span>
+                <span><i data-feather="users" style="width:11px;height:11px"></i>1,762名</span>
+                <span><i data-feather="trending-up" style="width:11px;height:11px"></i>+31%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ VOC + HEATMAP ══════════ -->
+      <section class="section" id="voc">
+        <div class="grid-2">
+          <div class="card" id="heatmap">
+            <div class="card-head">
+              <h4>🔬 業種 × 教科 関心度ヒートマップ</h4>
+              <span class="meta">スコア 0–100</span>
+            </div>
+            <div class="heatmap" id="heatmapGrid"></div>
+            <div style="margin-top:10px;display:flex;align-items:center;gap:10px;font-size:10.5px;color:var(--text-mute)">
+              <span>低</span>
+              <div style="flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#eef3fc,#3b82ff,#7c5cff)"></div>
+              <span>高</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h4>💬 VOC リアルタイム フィード</h4>
+              <span class="meta"><span class="eyebrow" style="background:transparent;border:0;padding:0;color:var(--success)"><span class="dot" style="background:var(--success)"></span>LIVE</span></span>
+            </div>
+            <div class="voc-feed" id="vocFeed"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ CAREER + CURRICULUM ANALYTICS ══════════ -->
+      <section class="section" id="career">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h4>🎯 キャリアナビ｜職種適性分布</h4>
+              <span class="meta">C-01 連携 / 直近30日</span>
+            </div>
+            <div class="chart-box"><canvas id="careerChart"></canvas></div>
+          </div>
+          <div class="card" id="curriculum">
+            <div class="card-head">
+              <h4>📚 カリキュラム効果 × 関心度</h4>
+              <span class="meta">C-03 連携 / 散布図</span>
+            </div>
+            <div class="chart-box"><canvas id="scatterChart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ DX & DATA SHARING ══════════ -->
+      <section class="section" id="share">
+        <div class="section-head">
+          <div>
+            <h3>📤 D-01｜分析統計データ共有</h3>
+            <div class="desc">高大情報連携・教育委員会への匿名統計レポートを安全に共有</div>
+          </div>
+          <div class="actions">
+            <button class="chip"><i data-feather="lock" style="width:12px;height:12px"></i>匿名化済み</button>
+            <button class="chip"><i data-feather="check-circle" style="width:12px;height:12px"></i>個人情報保護法準拠</button>
+          </div>
+        </div>
+
+        <div class="share-grid">
+          <div class="share-card">
+            <div class="share-card-head">
+              <div class="share-icon">🏛</div>
+              <div>
+                <h4>教育委員会向け 統計レポート</h4>
+                <small>育成貢献度・学習到達度・進路意識を匿名集計</small>
+              </div>
+            </div>
+            <div class="share-stats">
+              <div><strong>32</strong><small>提出済み自治体</small></div>
+              <div><strong>148</strong><small>連携校数</small></div>
+              <div><strong>97.3%</strong><small>適合率</small></div>
+            </div>
+            <div class="share-bar">直近レポート（2026年5月度）<div class="track"><div class="fill" style="width:84%"></div></div><strong>84%</strong></div>
+            <div class="share-actions">
+              <button class="btn btn-primary" onclick="showToast('教育委員会向けレポートを生成しました（PDF / XLSX）')"><i data-feather="download" style="width:13px;height:13px"></i>レポート出力</button>
+              <button class="btn btn-ghost" onclick="showToast('共有先一覧を開きます')"><i data-feather="users" style="width:13px;height:13px"></i>共有先管理</button>
+            </div>
+          </div>
+
+          <div class="share-card">
+            <div class="share-card-head">
+              <div class="share-icon" style="background:linear-gradient(135deg,#ede9fe,#fef3f2);color:#7c5cff">🎓</div>
+              <div>
+                <h4>高大情報連携 ダッシュボード</h4>
+                <small>大学側にカリキュラム履修・関心領域を共有</small>
+              </div>
+            </div>
+            <div class="share-stats">
+              <div><strong>54</strong><small>連携大学</small></div>
+              <div><strong>1,820</strong><small>共有プロファイル</small></div>
+              <div><strong>+23%</strong><small>マッチ率向上</small></div>
+            </div>
+            <div class="share-bar">今月の連携進捗<div class="track"><div class="fill" style="width:67%;background:linear-gradient(135deg,#7c5cff,#a855f7)"></div></div><strong>67%</strong></div>
+            <div class="share-actions">
+              <button class="btn btn-primary" onclick="showToast('大学連携ポータルを開きます')"><i data-feather="external-link" style="width:13px;height:13px"></i>ポータルを開く</button>
+              <button class="btn btn-ghost" onclick="showToast('連携設定を編集します')"><i data-feather="settings" style="width:13px;height:13px"></i>連携設定</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ QA-01 ══════════ -->
+      <section class="section" id="qa">
+        <div class="section-head">
+          <div>
+            <h3>🛡 QA-01｜品質保証レイヤー</h3>
+            <div class="desc">カリキュラム制作委員会（大学教授・高校教員）によるスクリーニング・指導要領反映</div>
+          </div>
+          <div class="actions">
+            <button class="chip"><i data-feather="users" style="width:12px;height:12px"></i>委員 38名</button>
+            <button class="chip active">直近30日</button>
+          </div>
+        </div>
+
+        <div class="qa-board">
+          <div class="qa-col">
+            <div class="qa-col-head">📝 申請中<span class="qa-count">8</span></div>
+            <div class="qa-card"><strong>AI倫理 × 公共</strong>○○大学 山本教授の申請<div class="qa-meta"><span>2026/05/24</span><span class="qa-pill mid">優先度 中</span></div></div>
+            <div class="qa-card"><strong>気候変動 × 地理探究</strong>NPO △△ 提案<div class="qa-meta"><span>2026/05/22</span><span class="qa-pill high">優先度 高</span></div></div>
+            <div class="qa-card"><strong>ロボティクス基礎</strong>ロボ工業会<div class="qa-meta"><span>2026/05/20</span><span class="qa-pill low">優先度 低</span></div></div>
+          </div>
+          <div class="qa-col">
+            <div class="qa-col-head">🔍 審査中<span class="qa-count">12</span></div>
+            <div class="qa-card"><strong>量子計算 × 数学Ⅲ</strong>P-Tech 量子コンピューティング社<div class="qa-meta"><span>審査3日目</span><span class="qa-pill mid">委員 4名</span></div></div>
+            <div class="qa-card"><strong>食×サステナビリティ</strong>食品メーカー連合<div class="qa-meta"><span>審査5日目</span><span class="qa-pill mid">委員 3名</span></div></div>
+            <div class="qa-card"><strong>金融教育プログラム改訂</strong>金融機関A社<div class="qa-meta"><span>審査2日目</span><span class="qa-pill high">最終調整</span></div></div>
+          </div>
+          <div class="qa-col">
+            <div class="qa-col-head">✅ 承認済<span class="qa-count">36</span></div>
+            <div class="qa-card"><strong>医療ICTで命を支える</strong>適合率 98% / 指導要領反映 ✓<div class="qa-meta"><span>公開中</span><span class="qa-pill low">適合 98%</span></div></div>
+            <div class="qa-card"><strong>スマートファクトリー入門</strong>適合率 96% / 指導要領反映 ✓<div class="qa-meta"><span>公開中</span><span class="qa-pill low">適合 96%</span></div></div>
+            <div class="qa-card"><strong>FinTechで未来予測</strong>適合率 94%<div class="qa-meta"><span>公開中</span><span class="qa-pill low">適合 94%</span></div></div>
+          </div>
+          <div class="qa-col">
+            <div class="qa-col-head">🔄 改訂中<span class="qa-count">5</span></div>
+            <div class="qa-card"><strong>SDGs統合学習</strong>2026年度指導要領反映待ち<div class="qa-meta"><span>2026/06改訂予定</span><span class="qa-pill mid">v2.1</span></div></div>
+            <div class="qa-card"><strong>情報Ⅰ 基礎</strong>新指導要領適合作業中<div class="qa-meta"><span>2026/06改訂予定</span><span class="qa-pill mid">v3.0</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ APP LINKS ══════════ -->
+      <section class="section" id="apps">
+        <div class="section-head">
+          <div>
+            <h3>🔗 連携アプリケーション</h3>
+            <div class="desc">API連携済みの稼働中アプリケーションへ。すべてのデータは LOOP DATA を経由します。</div>
+          </div>
+          <div class="actions">
+            <button class="chip"><i data-feather="git-branch" style="width:12px;height:12px"></i>API v1.0</button>
+          </div>
+        </div>
+
+        <div class="app-links">
+          <a class="app-link-card" href="https://c7313y-rgb.github.io/mirAI-NEXT/" target="_blank" rel="noopener">
+            <span class="lbl">C-01｜RUNTIME</span>
+            <h4>副担任mirAI キャリアナビ</h4>
+            <p>生徒・教員向け進路相談アプリ。専攻・職種適性をAIが対話で導出。</p>
+            <div class="status"><span class="dot"></span>稼働中  生徒5,842名 接続中</div>
+            <span class="open-btn">アプリを開く<i data-feather="arrow-up-right" style="width:13px;height:13px"></i></span>
+          </a>
+          <a class="app-link-card" href="https://c7313y-rgb.github.io/mirAINEXT-curriculum/" target="_blank" rel="noopener">
+            <span class="lbl">C-03｜AUTHORING + ANALYTICS</span>
+            <h4>mirAI Curriculum 生成</h4>
+            <p>企業・大学・教員が学習指導要領準拠のカリキュラムをAIで共創。</p>
+            <div class="status"><span class="dot"></span>稼働中  124社 / 54大学が参画</div>
+            <span class="open-btn">アプリを開く<i data-feather="arrow-up-right" style="width:13px;height:13px"></i></span>
+          </a>
+          <a class="app-link-card" id="dx" href="https://c7313y-rgb.github.io/mirAI-NEXT-DX/" target="_blank" rel="noopener">
+            <span class="lbl">C-01｜RUNTIME</span>
+            <h4>副担任mirAI 担任DX</h4>
+            <p>授業準備ウィザード〜効果測定までを支える教員DXアプリ。</p>
+            <div class="status"><span class="dot"></span>稼働中  教員 1,238名が利用中</div>
+            <span class="open-btn">アプリを開く<i data-feather="arrow-up-right" style="width:13px;height:13px"></i></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div>
+          <strong>副担任mirAI NEXT｜ストラクチャー</strong>  Integration Application / Education OS Core
+        </div>
+        <div class="footer-spec">
+          <span class="spec-badge">SPEC v1.0</span>
+          <span class="spec-badge">API Hub Active</span>
+          <span class="spec-badge">LOOP DATA Synced</span>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"><i data-feather="check-circle" class="ico"></i><span id="toastMsg">完了しました</span></div>
+
+<script src="app.js"></script>
+</body>
+</html>
